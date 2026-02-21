@@ -529,14 +529,19 @@ const SyndicateBlueprint = ({ t }: { t: typeof translations.de }) => {
                  <text x="150" y="40">{t.blueprint.annotations.loc}: MIAMI</text>
                </g>
 
-               {/* Leader Lines */}
-               {parts.map((part, i) => (
-                 <motion.path
-                   key={`line-${i}`}
-                   d={`M${part.x},${part.y} L${parseInt(part.x) > 50 ? '180' : '20'},${part.y}`}
-                   className={`stroke-[0.5] transition-opacity duration-500 ${selectedPart === i ? 'opacity-100 stroke-vice-pink' : 'opacity-0'}`}
-                 />
-               ))}
+               {/* Leader Lines - SVG viewBox is 0 0 200 400, so convert % to numbers */}
+               {parts.map((part, i) => {
+                 const px = (parseFloat(part.x) / 100) * 200;
+                 const py = (parseFloat(part.y) / 100) * 400;
+                 const endX = parseFloat(part.x) > 50 ? 180 : 20;
+                 return (
+                   <motion.path
+                     key={`line-${i}`}
+                     d={`M${px},${py} L${endX},${py}`}
+                     className={`stroke-[0.5] transition-opacity duration-500 ${selectedPart === i ? 'opacity-100 stroke-vice-pink' : 'opacity-0'}`}
+                   />
+                 );
+               })}
             </svg>
 
             {/* Interactive Nodes */}
@@ -802,12 +807,12 @@ const MapSection = ({ t }: { t: typeof translations.de }) => {
           </div>
         </div>
 
-        {/* Location Info Section */}
+        {/* Location Info Section - viewport amount: 0 so it triggers on mobile */}
         <div className="max-w-3xl mx-auto md:mx-0 px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, amount: 0 }}
             className="mb-8 md:mb-8 text-center md:text-left"
           >
             <div className="text-[10px] md:text-xs font-mono text-gray-600 uppercase tracking-[0.4em] mb-2">{t.map.locationLabel}</div>
